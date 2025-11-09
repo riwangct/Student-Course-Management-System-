@@ -1,0 +1,191 @@
+-- Create Database
+CREATE DATABASE student_course_management;
+USE student_course_management;
+
+
+-- TABLE: Students
+
+CREATE TABLE Students (
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    phone VARCHAR(15),
+    address TEXT,
+    enrollment_date DATE NOT NULL,
+    department VARCHAR(100),
+    status ENUM('Active', 'Suspended', 'Graduated', 'Dropped') DEFAULT 'Active'
+);
+
+INSERT INTO Students (student_id, first_name, last_name, email, phone, address, enrollment_date, department, status) VALUES
+(1, 'Aarav', 'Sharma', 'aarav.sharma@college.com', '9876543210', 'Delhi', '2023-08-01', 'Computer Science', 'Active'),
+(2, 'Priya', 'Patel', 'priya.patel@college.com', '9876543211', 'Mumbai', '2023-08-01', 'Electronics', 'Active'),
+(3, 'Rahul', 'Kumar', 'rahul.kumar@college.com', '9876543212', 'Bangalore', '2022-07-15', 'Mechanical', 'Active'),
+(4, 'Ananya', 'Singh', 'ananya.singh@college.com', '9876543213', 'Chennai', '2021-07-20', 'Civil', 'Graduated'),
+(5, 'Vikram', 'Joshi', 'vikram.joshi@college.com', '9876543214', 'Pune', '2023-08-10', 'Computer Science', 'Active'),
+(6, 'Sneha', 'Reddy', 'sneha.reddy@college.com', '9876543215', 'Hyderabad', '2022-08-12', 'Information Technology', 'Active'),
+(7, 'Rohan', 'Kapoor', 'rohan.kapoor@college.com', '9876543216', 'Kolkata', '2021-07-25', 'Electrical', 'Graduated'),
+(8, 'Meera', 'Iyer', 'meera.iyer@college.com', '9876543217', 'Chennai', '2023-08-15', 'Electronics', 'Active'),
+(9, 'Arjun', 'Malhotra', 'arjun.malhotra@college.com', '9876543218', 'Delhi', '2022-07-25', 'Mechanical', 'Active'),
+(10, 'Tanvi', 'Kulkarni', 'tanvi.kulkarni@college.com', '9876543219', 'Hyderabad', '2021-08-05', 'Civil', 'Graduated');
+
+SELECT * FROM Students;
+
+
+-- TABLE: Courses
+
+CREATE TABLE Courses (
+    course_id INT PRIMARY KEY AUTO_INCREMENT,
+    course_name VARCHAR(100) NOT NULL,
+    course_code VARCHAR(20) UNIQUE NOT NULL,
+    department VARCHAR(100),
+    credits INT DEFAULT 3,
+    semester ENUM('Semester 1','Semester 2','Semester 3','Semester 4','Semester 5','Semester 6','Semester 7','Semester 8'),
+    instructor VARCHAR(100),
+    status ENUM('Active','Inactive') DEFAULT 'Active'
+);
+
+INSERT INTO Courses (course_id, course_name, course_code, department, credits, semester, instructor, status) VALUES
+(1, 'Database Management Systems', 'CS301', 'Computer Science', 4, 'Semester 5', 'Dr. Sunita Patel', 'Active'),
+(2, 'Operating Systems', 'CS302', 'Computer Science', 4, 'Semester 5', 'Dr. Meena Iyer', 'Active'),
+(3, 'Digital Electronics', 'EC201', 'Electronics', 3, 'Semester 3', 'Dr. Vikram Reddy', 'Active'),
+(4, 'Thermodynamics', 'ME202', 'Mechanical', 4, 'Semester 3', 'Dr. Anil Kumar', 'Active'),
+(5, 'Fluid Mechanics', 'CV203', 'Civil', 3, 'Semester 3', 'Dr. Priya Desai', 'Active'),
+(6, 'Data Structures', 'CS201', 'Computer Science', 4, 'Semester 3', 'Dr. Rajesh Sharma', 'Active'),
+(7, 'Artificial Intelligence', 'CS401', 'Computer Science', 4, 'Semester 7', 'Dr. Ayesha Khan', 'Active'),
+(8, 'Software Engineering', 'IT303', 'Information Technology', 3, 'Semester 5', 'Dr. Rohit Mishra', 'Active'),
+(9, 'Machine Learning', 'CS402', 'Computer Science', 4, 'Semester 7', 'Dr. Vikram Reddy', 'Active'),
+(10, 'Environmental Studies', 'EVS101', 'Common', 2, 'Semester 1', 'Dr. Sunita Patel', 'Active');
+
+SELECT * FROM Courses;
+
+
+-- TABLE: Enrollments
+
+CREATE TABLE Enrollments (
+    enrollment_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT,
+    course_id INT,
+    enrollment_date DATE NOT NULL,
+    status ENUM('Enrolled', 'Completed', 'Dropped') DEFAULT 'Enrolled',
+    grade CHAR(2),
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
+);
+
+INSERT INTO Enrollments (enrollment_id, student_id, course_id, enrollment_date, status, grade) VALUES
+(1, 1, 1, '2023-08-10', 'Completed', 'A'),
+(2, 1, 2, '2023-08-10', 'Completed', 'A'),
+(3, 2, 3, '2023-08-11', 'Enrolled', NULL),
+(4, 3, 4, '2022-08-12', 'Completed', 'B+'),
+(5, 4, 5, '2021-08-15', 'Completed', 'A'),
+(6, 5, 6, '2023-08-18', 'Enrolled', NULL),
+(7, 6, 7, '2023-08-18', 'Enrolled', NULL),
+(8, 7, 8, '2021-08-20', 'Completed', 'A'),
+(9, 8, 9, '2023-08-25', 'Enrolled', NULL),
+(10, 9, 10, '2022-08-30', 'Completed', 'B');
+
+SELECT * FROM Enrollments;
+
+-- TABLE: Faculty
+
+CREATE TABLE Faculty (
+    faculty_id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    email VARCHAR(100),
+    phone VARCHAR(15),
+    department VARCHAR(100),
+    designation VARCHAR(50),
+    role ENUM('Professor', 'Associate Professor', 'Assistant Professor', 'Lecturer') DEFAULT 'Lecturer'
+);
+
+INSERT INTO Faculty (faculty_id, first_name, last_name, email, phone, department, designation, role) VALUES
+(1, 'Sunita', 'Patel', 'sunita.patel@college.com', '987650001', 'Computer Science', 'HOD', 'Professor'),
+(2, 'Meena', 'Iyer', 'meena.iyer@college.com', '987650002', 'Computer Science', 'Professor', 'Professor'),
+(3, 'Vikram', 'Reddy', 'vikram.reddy@college.com', '987650003', 'Electronics', 'Assistant Professor', 'Assistant Professor'),
+(4, 'Anil', 'Kumar', 'anil.kumar@college.com', '987650004', 'Mechanical', 'Professor', 'Professor'),
+(5, 'Priya', 'Desai', 'priya.desai@college.com', '987650005', 'Civil', 'Associate Professor', 'Associate Professor'),
+(6, 'Ayesha', 'Khan', 'ayesha.khan@college.com', '987650006', 'Computer Science', 'Assistant Professor', 'Assistant Professor');
+
+SELECT * FROM Faculty;
+
+-- ========================
+-- TABLE: Fees
+-- ========================
+CREATE TABLE Fees (
+    fee_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT,
+    amount DECIMAL(10,2),
+    due_date DATE,
+    paid_date DATE,
+    status ENUM('Pending', 'Paid') DEFAULT 'Pending',
+    FOREIGN KEY (student_id) REFERENCES Students(student_id)
+);
+
+INSERT INTO Fees (fee_id, student_id, amount, due_date, paid_date, status) VALUES
+(1, 1, 50000.00, '2023-09-01', '2023-08-25', 'Paid'),
+(2, 2, 48000.00, '2023-09-01', NULL, 'Pending'),
+(3, 3, 52000.00, '2022-09-01', '2022-08-28', 'Paid'),
+(4, 4, 47000.00, '2021-09-01', '2021-08-30', 'Paid'),
+(5, 5, 50000.00, '2023-09-01', '2023-08-31', 'Paid'),
+(6, 6, 49000.00, '2023-09-01', NULL, 'Pending'),
+(7, 7, 48000.00, '2021-09-01', '2021-08-28', 'Paid'),
+(8, 8, 50000.00, '2023-09-01', NULL, 'Pending'),
+(9, 9, 52000.00, '2022-09-01', '2022-08-29', 'Paid'),
+(10, 10, 47000.00, '2021-09-01', '2021-08-30', 'Paid');
+
+SELECT * FROM Fees;
+
+
+-- ANALYSIS QUERIES
+
+
+-- 1. Fee Status Summary
+SELECT status, COUNT(*) AS count, SUM(amount) AS total_amount
+FROM Fees
+GROUP BY status;
+
+-- 2. Enrollment Status Summary
+SELECT status, COUNT(*) AS total_enrollments
+FROM Enrollments
+GROUP BY status;
+
+-- 3. Student Department Distribution
+SELECT department, COUNT(*) AS total_students
+FROM Students
+GROUP BY department;
+
+-- 4. Top 5 Most Popular Courses
+SELECT c.course_name, c.course_code, COUNT(e.enrollment_id) AS total_students
+FROM Courses c
+JOIN Enrollments e ON c.course_id = e.course_id
+GROUP BY c.course_id
+ORDER BY total_students DESC
+LIMIT 5;
+
+-- 5. Pending Fees Student List
+SELECT s.first_name, s.last_name, f.amount, f.due_date
+FROM Students s
+JOIN Fees f ON s.student_id = f.student_id
+WHERE f.status = 'Pending';
+
+-- 6. Course Enrollments by Department
+SELECT c.department, COUNT(e.enrollment_id) AS total_enrollments
+FROM Courses c
+JOIN Enrollments e ON c.course_id = e.course_id
+GROUP BY c.department;
+
+-- 7. Student Course History
+SELECT s.first_name, s.last_name, c.course_name, e.status, e.grade
+FROM Students s
+JOIN Enrollments e ON s.student_id = e.student_id
+JOIN Courses c ON e.course_id = c.course_id
+WHERE s.student_id = 1
+ORDER BY e.enrollment_date DESC;
+
+-- 8. Outstanding Fees with Overdue Days (Assuming today's date)
+SELECT s.first_name, s.last_name, f.amount, DATEDIFF(CURDATE(), f.due_date) AS days_overdue
+FROM Fees f
+JOIN Students s ON f.student_id = s.student_id
+WHERE f.status = 'Pending' AND f.due_date < CURDATE();
